@@ -1,120 +1,151 @@
-import type { Metadata } from "next";
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Explore our full range of beauty services including microblading, lip blushing, lash extensions, facials, waxing, and more at Ink and Aesthetics by Arti in Elko, NV.",
-};
-
-const serviceCategories = [
-  {
-    category: "Cosmetic Tattooing",
-    description: "Semi-permanent beauty enhancements with precision artistry",
-    services: [
-      { name: "Microblading", price: "$350", duration: "2-3 hours", description: "Natural, hair-like strokes for perfectly defined brows." },
-      { name: "Powder Brows", price: "$400", duration: "2-3 hours", description: "Soft, powdered finish for a filled-in brow look." },
-      { name: "Combo Brows", price: "$450", duration: "3 hours", description: "Combination of microblading and powder for the ultimate brow." },
-      { name: "Lip Blushing", price: "$400", duration: "2-3 hours", description: "Enhance your natural lip color with semi-permanent pigment." },
-      { name: "Eyeliner Tattoo", price: "$300", duration: "1.5-2 hours", description: "Wake up with perfectly defined eyes every day." },
-      { name: "Beauty Marks", price: "$100", duration: "30 min", description: "Perfectly placed cosmetic beauty marks." },
-    ],
-  },
-  {
-    category: "Lash Services",
-    description: "Full, beautiful lashes tailored to your style",
-    services: [
-      { name: "Classic Full Set", price: "$150", duration: "2 hours", description: "One extension per natural lash for a natural look." },
-      { name: "Volume Full Set", price: "$200", duration: "2.5 hours", description: "Multiple lightweight extensions for dramatic volume." },
-      { name: "Mega Volume Set", price: "$250", duration: "3 hours", description: "Maximum fullness with ultra-fine extensions." },
-      { name: "Lash Fill (2 weeks)", price: "$65", duration: "1 hour", description: "Maintain your lashes with regular fills." },
-      { name: "Lash Fill (3 weeks)", price: "$85", duration: "1.5 hours", description: "Extended fill for lashes at the 3-week mark." },
-      { name: "Lash Lift & Tint", price: "$85", duration: "1 hour", description: "Lift and darken your natural lashes." },
-    ],
-  },
-  {
-    category: "Facials & Skincare",
-    description: "Rejuvenating treatments for glowing, healthy skin",
-    services: [
-      { name: "Signature Facial", price: "$85", duration: "1 hour", description: "Deep cleanse, exfoliation, and hydration facial." },
-      { name: "Anti-Aging Facial", price: "$120", duration: "1.5 hours", description: "Target fine lines and wrinkles with premium serums." },
-      { name: "Acne Treatment Facial", price: "$95", duration: "1 hour", description: "Clarifying treatment for acne-prone skin." },
-      { name: "Chemical Peel", price: "$100", duration: "45 min", description: "Professional-grade peel for skin renewal." },
-      { name: "Dermaplaning", price: "$75", duration: "45 min", description: "Remove dead skin and peach fuzz for smooth skin." },
-      { name: "Microneedling", price: "$200", duration: "1 hour", description: "Collagen-stimulating treatment for skin rejuvenation." },
-    ],
-  },
-  {
-    category: "Waxing",
-    description: "Smooth, long-lasting hair removal",
-    services: [
-      { name: "Full Face", price: "$45", duration: "30 min", description: "Complete facial waxing service." },
-      { name: "Brow Wax & Shape", price: "$20", duration: "15 min", description: "Perfectly shaped brows with professional waxing." },
-      { name: "Upper Lip", price: "$12", duration: "10 min", description: "Quick and clean upper lip wax." },
-      { name: "Full Leg", price: "$65", duration: "45 min", description: "Smooth legs from hip to toe." },
-      { name: "Brazilian", price: "$65", duration: "30 min", description: "Complete bikini area waxing." },
-      { name: "Underarm", price: "$25", duration: "15 min", description: "Clean, smooth underarms." },
-    ],
-  },
-];
+import { services, serviceCategories, type Service } from "@/lib/services";
+import { Clock, Phone } from "lucide-react";
 
 export default function ServicesPage() {
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+
+  const filteredServices =
+    activeCategory === "all"
+      ? services
+      : services.filter((s) => s.category === activeCategory);
+
   return (
     <>
       {/* Header */}
       <section className="bg-charcoal py-20 md:py-28">
-        <div className="max-w-4xl mx-auto text-center px-4">
-          <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">What We Offer</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Our Services</h1>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            From cosmetic tattooing to skincare, every service is performed with the highest level of artistry and care.
+        <div className="max-w-4xl mx-auto text-center px-4 animate-fade-in-up">
+          <p className="text-rose-gold tracking-[0.2em] uppercase text-sm mb-3">
+            What We Offer
+          </p>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-4">
+            Services &amp; Pricing
+          </h1>
+          <p className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto">
+            From cosmetic tattooing to lash artistry and skincare — premium
+            beauty services tailored to enhance your natural beauty.
           </p>
         </div>
       </section>
 
-      {/* Services */}
+      {/* Category Filter Tabs */}
+      <section className="sticky top-0 z-20 bg-background/90 backdrop-blur-md border-b border-rose-gold-light py-4 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide -mx-1 px-1">
+            <button
+              onClick={() => setActiveCategory("all")}
+              className={`flex-shrink-0 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+                activeCategory === "all"
+                  ? "bg-rose-gold text-white shadow-md"
+                  : "btn-rose-outline"
+              }`}
+            >
+              All
+            </button>
+            {serviceCategories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`flex-shrink-0 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+                  activeCategory === cat.id
+                    ? "bg-rose-gold text-white shadow-md"
+                    : "btn-rose-outline"
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Service Grid */}
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {serviceCategories.map((cat, idx) => (
-            <div key={cat.category} className={idx > 0 ? "mt-20" : ""}>
-              <div className="mb-10">
-                <h2 className="text-2xl md:text-3xl font-bold text-charcoal mb-2">{cat.category}</h2>
-                <p className="text-foreground/60">{cat.description}</p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {cat.services.map((s) => (
-                  <div
-                    key={s.name}
-                    className="bg-white rounded-2xl p-6 shadow-sm border border-gold/10 hover:shadow-md transition-shadow"
-                  >
-                    <div className="flex justify-between items-start mb-3">
-                      <h3 className="font-bold text-charcoal">{s.name}</h3>
-                      <span className="text-gold font-bold text-lg">{s.price}</span>
-                    </div>
-                    <p className="text-foreground/60 text-sm leading-relaxed mb-3">{s.description}</p>
-                    <p className="text-foreground/40 text-xs">Duration: {s.duration}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+            {filteredServices.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
+
+          {filteredServices.length === 0 && (
+            <p className="text-center text-muted py-16 text-lg">
+              No services found in this category.
+            </p>
+          )}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-cream">
+      {/* Bottom CTA */}
+      <section className="py-16 md:py-20 bg-cream">
         <div className="max-w-3xl mx-auto text-center px-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-charcoal mb-4">Ready to Book?</h2>
-          <p className="text-foreground/60 mb-8">
-            Not sure which service is right for you? Book a free consultation and we&apos;ll help you find the perfect treatment.
+          <h2 className="font-display text-2xl md:text-3xl lg:text-4xl text-foreground mb-4">
+            Not Sure Which Service Is Right for You?
+          </h2>
+          <p className="text-foreground/60 text-lg mb-8 max-w-xl mx-auto">
+            Every face is unique. Contact us for a free consultation and
+            we&apos;ll help you find the perfect treatment plan.
           </p>
-          <Link
-            href="/booking"
-            className="inline-block bg-gold hover:bg-gold-dark text-charcoal font-bold px-8 py-4 rounded-full text-lg transition-all hover:scale-105"
-          >
-            Book Your Appointment
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="tel:+17758401025"
+              className="btn-rose inline-flex items-center gap-2 text-center"
+            >
+              <Phone size={18} />
+              Call (775) 840-1025
+            </a>
+            <Link
+              href="/contact"
+              className="btn-rose-outline inline-block text-center"
+            >
+              Send a Message
+            </Link>
+          </div>
         </div>
       </section>
     </>
+  );
+}
+
+function ServiceCard({ service }: { service: Service }) {
+  return (
+    <div className="hover-lift animate-fade-in-up bg-white rounded-xl shadow-sm border border-rose-gold-light/20 p-6 flex flex-col">
+      {/* Category Badge */}
+      <span className="inline-block self-start text-xs font-semibold tracking-wide uppercase text-rose-gold bg-rose-gold-pale px-3 py-1 rounded-full mb-4">
+        {service.categoryLabel}
+      </span>
+
+      {/* Service Name */}
+      <h3 className="font-display text-xl font-bold text-foreground mb-2">
+        {service.name}
+      </h3>
+
+      {/* Duration */}
+      <div className="flex items-center gap-1.5 text-muted text-sm mb-3">
+        <Clock size={14} />
+        <span>{service.duration}</span>
+      </div>
+
+      {/* Description */}
+      <p className="text-foreground/70 text-sm leading-relaxed mb-6 flex-grow">
+        {service.description}
+      </p>
+
+      {/* Price + CTA */}
+      <div className="flex items-center justify-between mt-auto pt-4 border-t border-rose-gold-light/20">
+        <span className="text-2xl font-bold text-foreground">
+          ${service.price}
+        </span>
+        <Link
+          href={`/booking?service=${service.id}`}
+          className="btn-rose-outline text-sm"
+        >
+          Book This Service
+        </Link>
+      </div>
+    </div>
   );
 }

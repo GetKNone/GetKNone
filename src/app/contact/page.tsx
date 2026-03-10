@@ -1,216 +1,273 @@
-import type { Metadata } from "next";
-import { MapPin, Phone, Clock, Mail, Instagram, Facebook } from "lucide-react";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Ink and Aesthetics by Arti. Visit us at 946 Court St, Elko, NV 89801 or call (775) 397-1479.",
-};
+import { useState } from "react";
+import { MapPin, Phone, Clock, Mail, Facebook, Send, CheckCircle } from "lucide-react";
+import { services, serviceCategories } from "@/lib/services";
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    service: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setError(data.error || "Failed to send message. Please try again.");
+      }
+    } catch {
+      setError("Something went wrong. Please call us instead.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const updateField = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
   return (
-    <>
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <section className="bg-charcoal py-20 md:py-28">
-        <div className="max-w-4xl mx-auto text-center px-4">
-          <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Get in Touch</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h1>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            We&apos;d love to hear from you. Reach out to book an appointment or ask any questions.
+      <section className="bg-cream py-12 md:py-16">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground mb-3">
+            Get in Touch
+          </h1>
+          <p className="text-muted max-w-lg mx-auto">
+            Have a question or ready to book? We&apos;d love to hear from you.
           </p>
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Info */}
-            <div>
-              <h2 className="text-2xl font-bold text-charcoal mb-8">Visit Our Studio</h2>
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                    <MapPin size={20} className="text-gold" />
+      <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12">
+          {/* Contact Form */}
+          <div className="lg:col-span-3">
+            {submitted ? (
+              <div className="bg-white rounded-xl p-8 shadow-sm text-center">
+                <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle size={32} className="text-green-500" />
+                </div>
+                <h3 className="font-display text-2xl text-foreground mb-2">
+                  Message Sent!
+                </h3>
+                <p className="text-muted">
+                  Thank you for reaching out. We&apos;ll get back to you within 24 hours.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="bg-white rounded-xl p-6 sm:p-8 shadow-sm">
+                <h2 className="font-display text-2xl text-foreground mb-6">
+                  Send a Message
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                  <div>
+                    <label className="text-sm text-muted block mb-1">First Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.firstName}
+                      onChange={(e) => updateField("firstName", e.target.value)}
+                      placeholder="First name"
+                      className="input-elegant"
+                    />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-charcoal mb-1">Address</h3>
-                    <p className="text-foreground/60">946 Court St<br />Elko, NV 89801</p>
+                    <label className="text-sm text-muted block mb-1">Last Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.lastName}
+                      onChange={(e) => updateField("lastName", e.target.value)}
+                      placeholder="Last name"
+                      className="input-elegant"
+                    />
                   </div>
                 </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                    <Phone size={20} className="text-gold" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                  <div>
+                    <label className="text-sm text-muted block mb-1">Email *</label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => updateField("email", e.target.value)}
+                      placeholder="your@email.com"
+                      className="input-elegant"
+                    />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-charcoal mb-1">Phone</h3>
-                    <a href="tel:+17753971479" className="text-gold hover:text-gold-dark transition-colors">
+                    <label className="text-sm text-muted block mb-1">Phone</label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => updateField("phone", e.target.value)}
+                      placeholder="(555) 123-4567"
+                      className="input-elegant"
+                    />
+                  </div>
+                </div>
+                <div className="mb-5">
+                  <label className="text-sm text-muted block mb-1">Service Interest</label>
+                  <select
+                    value={formData.service}
+                    onChange={(e) => updateField("service", e.target.value)}
+                    className="input-elegant bg-transparent appearance-none cursor-pointer"
+                  >
+                    <option value="">Select a service (optional)</option>
+                    {serviceCategories.map((cat) => (
+                      <optgroup key={cat.id} label={cat.label}>
+                        {services
+                          .filter((s) => s.category === cat.id)
+                          .map((s) => (
+                            <option key={s.id} value={s.name}>
+                              {s.name} — ${s.price}
+                            </option>
+                          ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                </div>
+                <div className="mb-6">
+                  <label className="text-sm text-muted block mb-1">Message *</label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => updateField("message", e.target.value)}
+                    placeholder="Tell us how we can help..."
+                    className="input-elegant resize-none"
+                  />
+                </div>
+
+                {error && (
+                  <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-lg text-sm">
+                    {error}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn-rose w-full flex items-center justify-center gap-2 py-3 text-base disabled:opacity-50"
+                >
+                  <Send size={16} />
+                  {isSubmitting ? "Sending..." : "Send Message"}
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* Contact Info */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-white rounded-xl p-6 shadow-sm">
+              <h3 className="font-display text-xl text-foreground mb-4">
+                Contact Info
+              </h3>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <MapPin size={18} className="text-rose-gold mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-foreground">Address</p>
+                    <a
+                      href="https://maps.google.com/?q=946+Court+St+Elko+NV+89801"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-muted hover:text-rose-gold transition-colors"
+                    >
+                      946 Court St, Elko, NV 89801
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Phone size={18} className="text-rose-gold mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-foreground">Phone</p>
+                    <a
+                      href="tel:+17753971479"
+                      className="text-sm text-muted hover:text-rose-gold transition-colors"
+                    >
                       (775) 397-1479
                     </a>
                   </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                    <Mail size={20} className="text-gold" />
-                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail size={18} className="text-rose-gold mt-0.5 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold text-charcoal mb-1">Email</h3>
-                    <a href="mailto:info@inkandaesthetics.com" className="text-gold hover:text-gold-dark transition-colors">
-                      info@inkandaesthetics.com
+                    <p className="font-medium text-foreground">Email</p>
+                    <a
+                      href="mailto:artip81@yahoo.com"
+                      className="text-sm text-muted hover:text-rose-gold transition-colors"
+                    >
+                      artip81@yahoo.com
                     </a>
                   </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                    <Clock size={20} className="text-gold" />
-                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock size={18} className="text-rose-gold mt-0.5 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold text-charcoal mb-1">Hours</h3>
-                    <div className="text-foreground/60 text-sm space-y-1">
-                      <p>Monday – Friday: 9:00 AM – 6:00 PM</p>
-                      <p>Saturday: 9:00 AM – 6:00 PM</p>
-                      <p>Sunday: Closed</p>
+                    <p className="font-medium text-foreground">Hours</p>
+                    <div className="text-sm text-muted space-y-0.5">
+                      <p>Tue – Fri: 9:30 AM – 5:30 PM</p>
+                      <p>Sat: 11:00 AM – 3:00 PM</p>
+                      <p>Sun – Mon: Closed</p>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Social Links */}
-              <div className="mt-8">
-                <h3 className="font-semibold text-charcoal mb-3">Follow Us</h3>
-                <div className="flex gap-3">
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center hover:bg-gold/20 transition-colors"
-                  >
-                    <Instagram size={20} className="text-gold" />
-                  </a>
-                  <a
-                    href="https://facebook.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center hover:bg-gold/20 transition-colors"
-                  >
-                    <Facebook size={20} className="text-gold" />
-                  </a>
-                </div>
-              </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Facebook size={18} className="text-rose-gold mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-foreground">Social</p>
+                    <a
+                      href="https://www.facebook.com/elkobeauty/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-muted hover:text-rose-gold transition-colors"
+                    >
+                      Follow us on Facebook
+                    </a>
+                  </div>
+                </li>
+              </ul>
             </div>
 
-            {/* Contact Form */}
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gold/10">
-              <h2 className="text-2xl font-bold text-charcoal mb-6">Send a Message</h2>
-              <form className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="firstName" className="block text-sm font-medium text-charcoal mb-1.5">
-                      First Name
-                    </label>
-                    <input
-                      type="text"
-                      id="firstName"
-                      name="firstName"
-                      className="w-full px-4 py-3 rounded-xl border border-gold/20 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-sm"
-                      placeholder="Your first name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="lastName" className="block text-sm font-medium text-charcoal mb-1.5">
-                      Last Name
-                    </label>
-                    <input
-                      type="text"
-                      id="lastName"
-                      name="lastName"
-                      className="w-full px-4 py-3 rounded-xl border border-gold/20 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-sm"
-                      placeholder="Your last name"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-charcoal mb-1.5">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    className="w-full px-4 py-3 rounded-xl border border-gold/20 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-sm"
-                    placeholder="your@email.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-charcoal mb-1.5">
-                    Phone
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    className="w-full px-4 py-3 rounded-xl border border-gold/20 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-sm"
-                    placeholder="(775) 000-0000"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="service" className="block text-sm font-medium text-charcoal mb-1.5">
-                    Service Interested In
-                  </label>
-                  <select
-                    id="service"
-                    name="service"
-                    className="w-full px-4 py-3 rounded-xl border border-gold/20 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-sm text-foreground/60"
-                  >
-                    <option value="">Select a service</option>
-                    <option value="microblading">Microblading</option>
-                    <option value="lip-blushing">Lip Blushing</option>
-                    <option value="lash-extensions">Lash Extensions</option>
-                    <option value="facials">Facials & Skincare</option>
-                    <option value="waxing">Waxing</option>
-                    <option value="other">Other</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-charcoal mb-1.5">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-gold/20 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 text-sm resize-none"
-                    placeholder="Tell us about what you're looking for..."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-gold hover:bg-gold-dark text-charcoal font-bold py-3 rounded-full text-sm transition-colors"
-                >
-                  Send Message
-                </button>
-              </form>
-            </div>
-          </div>
-
-          {/* Map placeholder */}
-          <div className="mt-16 bg-charcoal rounded-2xl h-80 flex items-center justify-center">
-            <div className="text-center">
-              <MapPin size={48} className="text-gold mx-auto mb-3" />
-              <p className="text-white font-semibold">946 Court St, Elko, NV 89801</p>
-              <a
-                href="https://maps.google.com/?q=946+Court+St+Elko+NV+89801"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold hover:text-gold-light text-sm mt-2 inline-block"
-              >
-                Open in Google Maps
-              </a>
+            {/* Google Map Embed */}
+            <div className="bg-white rounded-xl overflow-hidden shadow-sm">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3058.0!2d-115.7631!3d40.8326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s946+Court+St+Elko+NV+89801!5e0!3m2!1sen!2sus!4v1700000000000"
+                width="100%"
+                height="250"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Ink & Esthetics by Arti location"
+                className="w-full"
+              />
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }

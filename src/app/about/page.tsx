@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Award, Heart, Users, Clock } from "lucide-react";
+import {
+  CheckCircle,
+  Award,
+  Heart,
+  Sparkles,
+  BadgeCheck,
+  ArrowRight,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Meet Arti, the artist behind Ink and Aesthetics. Learn about her journey, certifications, and passion for beauty in Elko, NV.",
+  title: "About Arti | Ink & Esthetics by Arti",
+  description:
+    "Meet Arti Patel — a licensed aesthetician with 19+ years of experience in microblading, lash extensions, skincare, and permanent makeup in Elko, Nevada.",
 };
 
 const stats = [
-  { icon: Users, value: "500+", label: "Happy Clients" },
-  { icon: Award, value: "5+", label: "Years Experience" },
-  { icon: Heart, value: "5.0", label: "Star Rating" },
-  { icon: Clock, value: "1000+", label: "Treatments Done" },
+  { icon: Award, value: "19+", label: "Years Experience" },
+  { icon: Heart, value: "500+", label: "Happy Clients" },
+  { icon: Sparkles, value: "1000+", label: "Treatments" },
+  { icon: BadgeCheck, value: "7", label: "Certifications" },
 ];
 
 const certifications = [
@@ -27,85 +34,136 @@ const certifications = [
 export default function AboutPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-charcoal py-20 md:py-28">
-        <div className="max-w-4xl mx-auto text-center px-4">
-          <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Our Story</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">About Arti</h1>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            The artist, the visionary, the beauty expert behind Ink & Aesthetics.
+      {/* Hero Banner */}
+      <section className="relative bg-background">
+        <div className="absolute inset-0 bg-gradient-to-b from-rose-gold-pale/40 to-transparent" />
+        <div className="relative mx-auto max-w-4xl px-6 py-20 text-center md:py-32">
+          <p className="animate-fade-in-up font-script text-lg text-rose-gold md:text-xl">
+            The Artist Behind the Studio
+          </p>
+          <h1 className="animate-fade-in-up mt-4 font-display text-4xl font-bold text-foreground sm:text-5xl md:text-6xl">
+            Meet <span className="text-gradient-rose">Arti</span>
+          </h1>
+          <p className="animate-fade-in-up mx-auto mt-6 max-w-lg text-muted md:text-lg">
+            Passionate aesthetician, licensed professional, and dedicated artist
+            with nearly two decades of experience transforming beauty.
           </p>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            {/* Photo placeholder */}
-            <div className="bg-charcoal rounded-3xl aspect-[3/4] flex items-center justify-center">
-              <div className="text-center">
-                <div className="w-32 h-32 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-gold text-5xl font-bold">A</span>
+      {/* Story Section */}
+      <section className="bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
+            {/* Decorative Placeholder */}
+            <div className="animate-fade-in-up mx-auto w-full max-w-md md:mx-0">
+              <div className="relative aspect-[4/5] w-full rounded-2xl border-2 border-rose-gold-light bg-rose-gold-pale">
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                  <span className="font-script text-3xl text-rose-gold-dark md:text-4xl">
+                    Arti
+                  </span>
+                  <span className="mt-2 text-sm uppercase tracking-widest text-rose-gold-dark/70">
+                    Est. 2007
+                  </span>
                 </div>
-                <p className="text-gold font-semibold text-lg">Arti</p>
-                <p className="text-white/60 text-sm">Founder & Artist</p>
+                <div className="absolute -right-3 -top-3 h-20 w-20 rounded-full border-2 border-rose-gold-light bg-white" />
+                <div className="absolute -bottom-3 -left-3 h-16 w-16 rounded-full border-2 border-rose-gold-light bg-white" />
               </div>
             </div>
 
-            <div>
-              <h2 className="text-3xl font-bold text-charcoal mb-6">Passion Meets Precision</h2>
-              <div className="space-y-4 text-foreground/70 leading-relaxed">
+            {/* Story Text */}
+            <div className="animate-fade-in-up">
+              <p className="font-script text-lg text-rose-gold">My Story</p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+                A Passion for Beauty
+              </h2>
+              <div className="mt-6 space-y-4 leading-relaxed text-muted">
                 <p>
-                  Welcome to Ink and Aesthetics! I&apos;m Arti, and beauty has been my passion for as long as I can remember. What started as a fascination with art and aesthetics grew into a career dedicated to helping people feel confident and beautiful in their own skin.
+                  With over 19 years of dedicated experience in the beauty
+                  industry, I&apos;ve built my career on one simple belief:
+                  everyone deserves to feel confident and beautiful in their own
+                  skin.
                 </p>
                 <p>
-                  After years of training and earning multiple certifications in cosmetic tattooing, lash artistry, and advanced skincare, I opened Ink and Aesthetics in Elko, Nevada to bring premium beauty services to our community.
+                  My journey began with training at the prestigious{" "}
+                  <span className="font-medium text-foreground">
+                    AM Beauty Institute
+                  </span>
+                  , where I discovered my passion for the artistry behind
+                  aesthetics. Since then, I&apos;ve continued to refine my
+                  skills through advanced certifications in microblading,
+                  permanent makeup, lash extensions, and skincare.
                 </p>
                 <p>
-                  Every client who walks through my door is unique, and I believe their beauty treatments should be too. I take the time to understand your goals, your features, and your lifestyle to create results that enhance your natural beauty — not change who you are.
+                  At{" "}
+                  <span className="font-medium text-foreground">
+                    Ink &amp; Esthetics
+                  </span>
+                  , every service is a personal experience. I take the time to
+                  understand your unique features, preferences, and goals — so
+                  the results always look and feel authentically{" "}
+                  <em>you</em>.
                 </p>
                 <p>
-                  My studio is a space where you can relax, feel pampered, and leave feeling more confident than ever. Whether it&apos;s your first microblading session or your regular lash fill, I&apos;m dedicated to making every visit exceptional.
+                  Whether you&apos;re here for a subtle enhancement or a full
+                  transformation, I&apos;m honored to be part of your beauty
+                  journey.
                 </p>
               </div>
+              <a
+                href="https://www.vagaro.com/inkandestheticsbyarti"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-rose mt-8 inline-flex items-center gap-2"
+              >
+                Book with Arti
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="py-16 bg-cream">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <s.icon className="text-gold mx-auto mb-3" size={28} />
-                <p className="text-3xl font-bold text-charcoal">{s.value}</p>
-                <p className="text-foreground/60 text-sm mt-1">{s.label}</p>
-              </div>
-            ))}
-          </div>
+      <section className="border-y border-rose-gold-light/50 bg-cream">
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-6 py-12 md:grid-cols-4 md:gap-8 md:py-16">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <stat.icon className="mx-auto h-6 w-6 text-rose-gold" />
+              <p className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm text-muted">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Certifications */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Qualifications</p>
-            <h2 className="text-3xl font-bold text-charcoal">Certifications & Training</h2>
+      <section className="bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="text-center">
+            <p className="font-script text-lg text-rose-gold">Credentials</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+              Certifications &amp; Training
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-muted">
+              Your safety and satisfaction are my top priorities. I maintain the
+              highest standards through continuous education and certification.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="stagger-children mt-12 grid gap-4 sm:grid-cols-2">
             {certifications.map((cert) => (
               <div
                 key={cert}
-                className="flex items-center gap-3 bg-white rounded-xl p-4 border border-gold/10"
+                className="flex items-center gap-4 rounded-xl border border-rose-gold-light/40 bg-white p-5 transition-colors hover:border-rose-gold-light"
               >
-                <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
-                  <Award size={16} className="text-gold" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-gold-pale">
+                  <CheckCircle className="h-5 w-5 text-rose-gold" />
                 </div>
-                <span className="text-charcoal font-medium text-sm">{cert}</span>
+                <span className="text-sm font-medium text-foreground">
+                  {cert}
+                </span>
               </div>
             ))}
           </div>
@@ -113,20 +171,24 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-charcoal">
-        <div className="max-w-3xl mx-auto text-center px-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+      <section className="bg-rose-gold-pale">
+        <div className="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+          <h2 className="font-display text-3xl font-bold text-foreground md:text-4xl">
             Let&apos;s Create Something Beautiful
           </h2>
-          <p className="text-white/60 mb-8">
-            I&apos;d love to meet you and discuss how we can enhance your natural beauty.
+          <p className="mx-auto mt-4 max-w-md text-muted">
+            Ready to experience the difference that 19 years of artistry and
+            dedication can make? Book your appointment today.
           </p>
-          <Link
-            href="/booking"
-            className="inline-block bg-gold hover:bg-gold-dark text-charcoal font-bold px-8 py-4 rounded-full text-lg transition-all hover:scale-105"
+          <a
+            href="https://www.vagaro.com/inkandestheticsbyarti"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-rose mt-8 inline-flex items-center gap-2"
           >
-            Book a Consultation
-          </Link>
+            Book with Arti
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
     </>

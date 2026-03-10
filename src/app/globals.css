@@ -1,45 +1,54 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f5;
+  --background: #faf6f5;
   --foreground: #1a1a1a;
-  --gold: #c8a97e;
-  --gold-dark: #b8956a;
-  --gold-light: #e8d5b7;
-  --cream: #f5f0e8;
+  --rose-gold: #b76e79;
+  --rose-gold-dark: #9c5563;
+  --rose-gold-light: #e8c4c8;
+  --rose-gold-pale: #f5e1e4;
+  --cream: #f9f0ef;
   --charcoal: #2d2d2d;
-  --rose: #d4a0a0;
-  --rose-light: #f0dede;
+  --muted: #6b7280;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-gold: var(--gold);
-  --color-gold-dark: var(--gold-dark);
-  --color-gold-light: var(--gold-light);
+  --color-rose-gold: var(--rose-gold);
+  --color-rose-gold-dark: var(--rose-gold-dark);
+  --color-rose-gold-light: var(--rose-gold-light);
+  --color-rose-gold-pale: var(--rose-gold-pale);
   --color-cream: var(--cream);
   --color-charcoal: var(--charcoal);
-  --color-rose: var(--rose);
-  --color-rose-light: var(--rose-light);
+  --color-muted: var(--muted);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Gold gradient text utility */
-.text-gradient-gold {
-  background: linear-gradient(135deg, #c8a97e, #e8d5b7, #c8a97e);
+/* Rose gold gradient text */
+.text-gradient-rose {
+  background: linear-gradient(135deg, #b76e79, #e8c4c8, #b76e79);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Heading font utility */
+.font-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.font-script {
+  font-family: 'Dancing Script', cursive;
 }
 
 /* Smooth fade-in animation */
@@ -54,8 +63,17 @@ html {
   }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .animate-fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
 /* Stagger children */
@@ -69,3 +87,75 @@ html {
 .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
 .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
 .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+/* Hover lift effect for cards */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(183, 110, 121, 0.12);
+}
+
+/* Rose gold underline hover for links */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--rose-gold);
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* Pill button base */
+.btn-rose {
+  background: var(--rose-gold);
+  color: white;
+  padding: 0.625rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.btn-rose:hover {
+  background: var(--rose-gold-dark);
+  transform: translateY(-1px);
+}
+
+.btn-rose-outline {
+  border: 1.5px solid var(--rose-gold);
+  color: var(--rose-gold);
+  padding: 0.625rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.btn-rose-outline:hover {
+  background: var(--rose-gold);
+  color: white;
+}
+
+/* Input styling */
+.input-elegant {
+  width: 100%;
+  padding: 0.75rem 0;
+  border: none;
+  border-bottom: 1.5px solid #e5e7eb;
+  background: transparent;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+.input-elegant:focus {
+  border-bottom-color: var(--rose-gold);
+}
+.input-elegant::placeholder {
+  color: var(--muted);
+}

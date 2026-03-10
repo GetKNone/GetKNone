@@ -1,223 +1,292 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Star, Sparkles, Heart, Shield, ArrowRight } from "lucide-react";
+import {
+  Award,
+  Heart,
+  Star,
+  Sparkles,
+  ShieldCheck,
+  Gem,
+  UserCheck,
+  ArrowRight,
+} from "lucide-react";
 
-const featuredServices = [
+export const metadata: Metadata = {
+  title: "Ink & Esthetics by Arti | Premium Beauty Studio in Elko, NV",
+  description:
+    "Luxury beauty services by Arti Patel — 19+ years of experience in microblading, lash extensions, skincare, and permanent makeup in Elko, Nevada.",
+};
+
+const stats = [
+  { icon: Award, label: "Years Experience", value: "19+" },
+  { icon: Heart, label: "Happy Clients", value: "500+" },
+  { icon: Star, label: "Rating", value: "5.0" },
+  { icon: Sparkles, label: "Treatments", value: "1000+" },
+];
+
+const services = [
   {
-    title: "Microblading",
-    description: "Natural, hair-like strokes for perfectly shaped brows that last 1-2 years.",
-    price: "From $350",
-    icon: Sparkles,
+    title: "Permanent Makeup",
+    description:
+      "Microblading, lip blushing, and eyeliner tattoo for effortless everyday beauty.",
+    price: "From $250",
+    href: "/services#permanent-makeup",
   },
   {
-    title: "Lip Blushing",
-    description: "Enhance your natural lip color and shape with semi-permanent pigment.",
-    price: "From $400",
-    icon: Heart,
+    title: "Lash Services",
+    description:
+      "Classic, volume, and hybrid lash extensions customized to your eye shape.",
+    price: "From $120",
+    href: "/services#lashes",
   },
   {
-    title: "Lash Extensions",
-    description: "Full, voluminous lashes customized to your eye shape and style preference.",
-    price: "From $150",
-    icon: Star,
+    title: "Skincare",
+    description:
+      "Facials, chemical peels, and advanced treatments for radiant, healthy skin.",
+    price: "From $75",
+    href: "/services#skincare",
   },
   {
-    title: "Facials & Skincare",
-    description: "Rejuvenating treatments tailored to your skin type for a radiant glow.",
-    price: "From $85",
-    icon: Shield,
+    title: "Brow Design",
+    description:
+      "Shaping, tinting, lamination, and threading for perfectly sculpted brows.",
+    price: "From $30",
+    href: "/services#brows",
   },
 ];
 
-const reviews = [
+const reasons = [
   {
-    name: "Sarah M.",
-    text: "Arti is absolutely amazing! My microblading looks so natural. Best decision I ever made!",
-    rating: 5,
+    icon: ShieldCheck,
+    title: "Licensed Professional",
+    description:
+      "Fully licensed aesthetician with advanced certifications and ongoing education in the latest techniques.",
   },
   {
-    name: "Jessica L.",
-    text: "The most relaxing experience. My lash extensions are perfect and Arti made me feel so comfortable.",
-    rating: 5,
+    icon: Gem,
+    title: "Premium Products",
+    description:
+      "We use only top-tier, medical-grade products to ensure safe, beautiful, and long-lasting results.",
   },
   {
-    name: "Maria K.",
-    text: "I've been to many studios and Ink & Aesthetics is by far the best. Arti is a true artist!",
-    rating: 5,
+    icon: UserCheck,
+    title: "Personalized Care",
+    description:
+      "Every treatment is tailored to your unique features, skin type, and personal aesthetic goals.",
   },
 ];
 
-export default function Home() {
+const testimonials = [
+  {
+    name: "Jessica M.",
+    service: "Microblading",
+    rating: 5,
+    quote:
+      "Arti completely transformed my brows. They look so natural — I wake up every morning feeling confident. Best decision I ever made!",
+  },
+  {
+    name: "Sarah L.",
+    service: "Lash Extensions",
+    rating: 5,
+    quote:
+      "I've been going to Arti for over two years now. Her attention to detail is unmatched. My lashes always look stunning and feel so comfortable.",
+  },
+  {
+    name: "Maria R.",
+    service: "Lip Blushing",
+    rating: 5,
+    quote:
+      "The lip blushing results exceeded my expectations. Arti took the time to find the perfect shade and shape. I couldn't be happier!",
+  },
+];
+
+function StarRating({ count }: { count: number }) {
+  return (
+    <div className="flex gap-0.5">
+      {Array.from({ length: count }).map((_, i) => (
+        <Star
+          key={i}
+          className="h-4 w-4 fill-rose-gold text-rose-gold"
+        />
+      ))}
+    </div>
+  );
+}
+
+export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[90vh] flex items-center justify-center bg-charcoal overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-charcoal via-charcoal/95 to-charcoal/80" />
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-gold rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-rose rounded-full blur-3xl" />
-        </div>
-        <div className="relative z-10 max-w-4xl mx-auto text-center px-4 animate-fade-in-up">
-          <p className="text-gold tracking-[0.3em] uppercase text-sm mb-6">Welcome to</p>
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 leading-tight">
-            Ink <span className="text-gradient-gold">&</span> Aesthetics
-          </h1>
-          <p className="text-gold-light/80 text-xl md:text-2xl mb-2 tracking-wide">by Arti</p>
-          <p className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto mt-6 mb-10 leading-relaxed">
-            Where artistry meets beauty. Premium cosmetic tattooing and aesthetics services in Elko, Nevada.
+      <section className="relative bg-background">
+        <div className="absolute inset-0 bg-gradient-to-b from-rose-gold-pale/40 to-transparent" />
+        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:py-36">
+          <p className="animate-fade-in-up font-script text-lg text-rose-gold md:text-xl">
+            Beauty, Elevated
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/booking"
-              className="bg-gold hover:bg-gold-dark text-charcoal font-bold px-8 py-4 rounded-full text-lg transition-all hover:scale-105"
+          <h1 className="animate-fade-in-up mt-4 font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+            Ink <span className="text-gradient-rose">&amp;</span> Esthetics
+            <br />
+            <span className="text-gradient-rose">by Arti</span>
+          </h1>
+          <p className="animate-fade-in-up mx-auto mt-6 max-w-xl text-base text-muted md:text-lg">
+            Premium beauty services crafted with precision and care.
+            Microblading, lash extensions, skincare, and permanent makeup
+            — all in one luxury studio in Elko, Nevada.
+          </p>
+          <div className="animate-fade-in-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a
+              href="https://www.vagaro.com/inkandestheticsbyarti"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-rose inline-flex items-center gap-2"
             >
-              Book Your Appointment
+              Book Now
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <Link href="/services" className="btn-rose-outline">
+              View Services
             </Link>
-            <Link
-              href="/services"
-              className="border-2 border-gold/40 hover:border-gold text-gold font-semibold px-8 py-4 rounded-full text-lg transition-all hover:scale-105"
-            >
-              Explore Services
-            </Link>
-          </div>
-          <div className="mt-12 flex items-center justify-center gap-2">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={20} className="text-gold fill-gold" />
-              ))}
-            </div>
-            <span className="text-white/60 text-sm ml-2">5.0 · 50+ Google Reviews</span>
           </div>
         </div>
       </section>
 
+      {/* Stats Bar */}
+      <section className="border-y border-rose-gold-light/50 bg-white">
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4 md:gap-8 md:py-12">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <stat.icon className="mx-auto h-6 w-6 text-rose-gold" />
+              <p className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm text-muted">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Services Preview */}
-      <section className="py-20 md:py-28 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Our Services</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-charcoal">Artistry & Expertise</h2>
-            <p className="text-foreground/60 mt-4 max-w-xl mx-auto">
-              From brows to lashes, skin to lips — every service is performed with precision and care.
+      <section className="bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <p className="font-script text-lg text-rose-gold">What We Offer</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+              Our Services
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-muted">
+              From subtle enhancements to full transformations, each service is
+              tailored to bring out your natural beauty.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
-            {featuredServices.map((s) => (
-              <div
-                key={s.title}
-                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 border border-gold/10"
+          <div className="stagger-children mt-12 grid gap-6 sm:grid-cols-2">
+            {services.map((service) => (
+              <Link
+                key={service.title}
+                href={service.href}
+                className="hover-lift group rounded-2xl border border-rose-gold-light/40 bg-white p-8 transition-colors"
               >
-                <s.icon className="text-gold mb-4" size={32} />
-                <h3 className="font-bold text-lg text-charcoal mb-2">{s.title}</h3>
-                <p className="text-foreground/60 text-sm leading-relaxed mb-4">{s.description}</p>
-                <p className="text-gold font-semibold text-sm">{s.price}</p>
-              </div>
+                <h3 className="font-display text-xl font-semibold text-foreground">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {service.description}
+                </p>
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-sm font-medium text-rose-gold">
+                    {service.price}
+                  </span>
+                  <span className="hover-underline inline-flex items-center gap-1 text-sm font-medium text-foreground">
+                    Explore
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
             ))}
-          </div>
-          <div className="text-center mt-12">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-gold hover:text-gold-dark font-semibold transition-colors"
-            >
-              View All Services <ArrowRight size={18} />
-            </Link>
           </div>
         </div>
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 md:py-28 bg-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Why Choose Us</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-charcoal mb-6">
-                Beauty That Speaks for Itself
-              </h2>
-              <div className="space-y-6">
-                {[
-                  { title: "Certified Professional", desc: "Licensed and certified in cosmetic tattooing, aesthetics, and advanced beauty techniques." },
-                  { title: "Personalized Approach", desc: "Every treatment is customized to enhance your unique features and match your style." },
-                  { title: "Premium Products", desc: "We use only the highest quality, hypoallergenic pigments and professional-grade products." },
-                  { title: "5-Star Experience", desc: "50+ five-star reviews from clients who trust us with their beauty transformations." },
-                ].map((item) => (
-                  <div key={item.title} className="flex gap-4">
-                    <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0 mt-1">
-                      <Star size={18} className="text-gold" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-charcoal mb-1">{item.title}</h3>
-                      <p className="text-foreground/60 text-sm leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="bg-charcoal rounded-3xl p-12 flex items-center justify-center min-h-[400px]">
-              <div className="text-center">
-                <p className="text-gold text-6xl font-bold mb-2">5.0</p>
-                <div className="flex justify-center gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={24} className="text-gold fill-gold" />
-                  ))}
-                </div>
-                <p className="text-white/60">Google Rating</p>
-                <p className="text-gold-light/60 text-sm mt-1">50+ Verified Reviews</p>
-              </div>
-            </div>
+      <section className="bg-cream py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <p className="font-script text-lg text-rose-gold">
+              The Difference
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+              Why Choose Us
+            </h2>
           </div>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="py-20 md:py-28 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Testimonials</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-charcoal">What Our Clients Say</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {reviews.map((r) => (
-              <div
-                key={r.name}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-gold/10"
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(r.rating)].map((_, i) => (
-                    <Star key={i} size={16} className="text-gold fill-gold" />
-                  ))}
+          <div className="stagger-children mt-12 grid gap-8 md:grid-cols-3">
+            {reasons.map((reason) => (
+              <div key={reason.title} className="text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-rose-gold-pale">
+                  <reason.icon className="h-6 w-6 text-rose-gold" />
                 </div>
-                <p className="text-foreground/70 leading-relaxed mb-6 italic">&ldquo;{r.text}&rdquo;</p>
-                <p className="font-semibold text-charcoal text-sm">{r.name}</p>
+                <h3 className="mt-5 font-display text-lg font-semibold text-foreground">
+                  {reason.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {reason.description}
+                </p>
               </div>
             ))}
           </div>
-          <div className="text-center mt-10">
-            <Link
-              href="/reviews"
-              className="inline-flex items-center gap-2 text-gold hover:text-gold-dark font-semibold transition-colors"
-            >
-              Read All Reviews <ArrowRight size={18} />
-            </Link>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-background py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <p className="font-script text-lg text-rose-gold">Kind Words</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-foreground md:text-4xl">
+              What Our Clients Say
+            </h2>
+          </div>
+          <div className="stagger-children mt-12 grid gap-6 md:grid-cols-3">
+            {testimonials.map((testimonial) => (
+              <div
+                key={testimonial.name}
+                className="rounded-2xl border border-rose-gold-light/40 bg-white p-8"
+              >
+                <StarRating count={testimonial.rating} />
+                <p className="mt-4 text-sm leading-relaxed text-muted">
+                  &ldquo;{testimonial.quote}&rdquo;
+                </p>
+                <div className="mt-6 border-t border-rose-gold-light/30 pt-4">
+                  <p className="font-display text-sm font-semibold text-foreground">
+                    {testimonial.name}
+                  </p>
+                  <p className="text-xs text-rose-gold">
+                    {testimonial.service}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 md:py-28 bg-charcoal">
-        <div className="max-w-3xl mx-auto text-center px-4">
-          <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Ready?</p>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-            Your Beauty Journey Starts Here
+      {/* CTA Section */}
+      <section className="bg-rose-gold-pale">
+        <div className="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+          <h2 className="font-display text-3xl font-bold text-foreground md:text-4xl">
+            Ready for Your Transformation?
           </h2>
-          <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto">
-            Book your consultation today and discover the perfect treatment plan for you.
+          <p className="mx-auto mt-4 max-w-md text-muted">
+            Book your appointment today and experience the artistry and care
+            that over 500 clients trust.
           </p>
-          <Link
-            href="/booking"
-            className="inline-block bg-gold hover:bg-gold-dark text-charcoal font-bold px-10 py-4 rounded-full text-lg transition-all hover:scale-105"
+          <a
+            href="https://www.vagaro.com/inkandestheticsbyarti"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-rose mt-8 inline-flex items-center gap-2"
           >
-            Book Your Appointment
-          </Link>
+            Book Now
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
     </>

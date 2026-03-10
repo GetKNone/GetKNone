@@ -1,81 +1,182 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Star } from "lucide-react";
+import { Star, ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Reviews",
-  description: "Read what our clients say about their experience at Ink and Aesthetics by Arti. 5-star rated beauty studio in Elko, NV.",
+  title: "Client Reviews | Ink & Esthetics by Arti",
+  description:
+    "See what our clients are saying about Ink & Esthetics by Arti. 5-star rated beauty studio in Elko, NV specializing in microblading, lash extensions, and skincare.",
 };
 
-const reviews = [
-  { name: "Sarah M.", date: "2 weeks ago", service: "Microblading", rating: 5, text: "Arti is absolutely amazing! My microblading looks so natural. I was nervous at first but she made me feel so comfortable. The results exceeded my expectations. Best decision I ever made!" },
-  { name: "Jessica L.", date: "1 month ago", service: "Lash Extensions", rating: 5, text: "The most relaxing experience ever! My lash extensions are perfect — exactly what I asked for. Arti is so talented and her studio is beautiful and clean. I'll never go anywhere else!" },
-  { name: "Maria K.", date: "3 weeks ago", service: "Lip Blushing", rating: 5, text: "I've been to many studios and Ink & Aesthetics is by far the best. Arti is a true artist! My lip blushing looks so natural and even. She really takes her time to get it perfect." },
-  { name: "Amanda R.", date: "2 months ago", service: "Facials", rating: 5, text: "Best facial I've ever had! My skin was glowing for weeks after. Arti really knows her stuff when it comes to skincare. The products she uses are top quality." },
-  { name: "Nicole P.", date: "1 month ago", service: "Powder Brows", rating: 5, text: "My powder brows are everything! They look so natural and Arti matched the color perfectly to my skin tone. The whole experience was professional and comfortable." },
-  { name: "Brittany S.", date: "1 week ago", service: "Lash Lift", rating: 5, text: "Love my lash lift! It's so nice to wake up with beautiful lashes every morning without any extensions. Arti did an amazing job and the results lasted so long." },
-  { name: "Danielle F.", date: "3 months ago", service: "Microblading", rating: 5, text: "Arti transformed my brows! I had very sparse brows and now they look full and natural. She was so patient explaining the process and the aftercare. Highly recommend!" },
-  { name: "Stephanie W.", date: "2 weeks ago", service: "Combo Brows", rating: 5, text: "Got combo brows done and I'm obsessed! The combination of microblading and shading is perfect. Arti is incredibly skilled and her attention to detail is unmatched." },
-  { name: "Rachel T.", date: "1 month ago", service: "Chemical Peel", rating: 5, text: "Had a chemical peel done and my skin has never looked better. Arti explained everything thoroughly and made sure I was comfortable throughout. Will definitely be back!" },
-  { name: "Kayla H.", date: "2 months ago", service: "Volume Lashes", rating: 5, text: "My volume lashes are gorgeous! Arti gave me exactly the look I wanted — full but still natural. She's so skilled at what she does. The studio is also super cute and welcoming." },
-  { name: "Ashley D.", date: "3 weeks ago", service: "Microblading", rating: 5, text: "I can't stop looking at my brows! Arti did such an incredible job with my microblading. The shape is perfect for my face. I wish I had done this years ago!" },
-  { name: "Lauren B.", date: "1 month ago", service: "Facials", rating: 5, text: "Arti gives the best facials in town! My skin always looks amazing after visiting her. She takes the time to understand my skin concerns and tailors the treatment perfectly." },
+interface Review {
+  name: string;
+  service: string;
+  quote: string;
+  date: string;
+}
+
+const reviews: Review[] = [
+  {
+    name: "Sarah M.",
+    service: "Microblading",
+    quote:
+      "Arti is absolutely amazing! My brows look so natural and perfectly shaped. She took the time to understand exactly what I wanted and the results exceeded my expectations. I get compliments every day!",
+    date: "January 2025",
+  },
+  {
+    name: "Jessica L.",
+    service: "Lash Extensions",
+    quote:
+      "Best lash extensions I've ever had. They're so lightweight and natural-looking. Arti is incredibly skilled and made me feel comfortable the entire time. I won't go anywhere else!",
+    date: "February 2025",
+  },
+  {
+    name: "Maria K.",
+    service: "Lip Blushing",
+    quote:
+      "I've been to many studios and Ink & Esthetics is by far the best. The lip blushing came out so beautiful — the perfect natural pink shade. Arti is a true artist.",
+    date: "December 2024",
+  },
+  {
+    name: "Amanda R.",
+    service: "Facial",
+    quote:
+      "The signature facial was incredible. My skin was glowing for days afterward. The studio is so relaxing and Arti really knows skin. Already booked my next appointment!",
+    date: "March 2025",
+  },
+  {
+    name: "Nicole P.",
+    service: "Powder Brows",
+    quote:
+      "Arti's powder brow technique is flawless. They look like I have perfect makeup on at all times. The healing process was exactly as she described and the results are stunning.",
+    date: "November 2024",
+  },
+  {
+    name: "Brittany S.",
+    service: "Lash Lift",
+    quote:
+      "Love my lash lift! So natural looking and low maintenance. Arti was gentle and professional. The whole experience from booking to aftercare was seamless.",
+    date: "January 2025",
+  },
+  {
+    name: "Danielle F.",
+    service: "Combo Brows",
+    quote:
+      "Got combo brows and I'm obsessed. The hair strokes in the front blend perfectly with the powder fill. Arti is meticulous and truly cares about getting it right.",
+    date: "February 2025",
+  },
+  {
+    name: "Stephanie W.",
+    service: "Chemical Peel",
+    quote:
+      "My skin has never looked better after the chemical peel. Dark spots faded, texture improved, and my skin feels so smooth. Arti explained everything thoroughly and the results speak for themselves.",
+    date: "October 2024",
+  },
+  {
+    name: "Rachel T.",
+    service: "Volume Lashes",
+    quote:
+      "The mega volume set is gorgeous. Full, dramatic, and still comfortable. Arti's attention to detail is unmatched. This is the best lash studio in Nevada, hands down.",
+    date: "March 2025",
+  },
+  {
+    name: "Kayla H.",
+    service: "Microblading",
+    quote:
+      "Second time getting my brows done by Arti and they look even better than the first time. She remembered my preferences and refined the shape beautifully. A true professional!",
+    date: "December 2024",
+  },
+  {
+    name: "Ashley D.",
+    service: "Facial",
+    quote:
+      "Best facial experience in Nevada. The products she uses are top-tier and she customized everything for my sensitive skin. Left feeling completely rejuvenated and pampered.",
+    date: "January 2025",
+  },
+  {
+    name: "Lauren B.",
+    service: "Lip Blushing",
+    quote:
+      "My lip blushing turned out perfectly. Natural, even, and exactly the shade I wanted. Arti's consultations are thorough and she makes sure you're 100% happy before she starts.",
+    date: "February 2025",
+  },
 ];
+
+function StarRating({ size = 16 }: { size?: number }) {
+  return (
+    <div className="flex gap-0.5">
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          size={size}
+          className="text-rose-gold fill-rose-gold"
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function ReviewsPage() {
   return (
     <>
       {/* Header */}
       <section className="bg-charcoal py-20 md:py-28">
-        <div className="max-w-4xl mx-auto text-center px-4">
-          <p className="text-gold tracking-[0.2em] uppercase text-sm mb-3">Client Love</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Reviews</h1>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            Don&apos;t just take our word for it — hear from our amazing clients.
+        <div className="max-w-4xl mx-auto text-center px-4 animate-fade-in-up">
+          <p className="text-rose-gold tracking-[0.2em] uppercase text-sm mb-3">
+            Testimonials
           </p>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6">
+            Client Reviews
+          </h1>
+
           {/* Rating Summary */}
-          <div className="mt-8 inline-flex items-center gap-4 bg-white/5 rounded-2xl px-8 py-4">
-            <span className="text-gold text-5xl font-bold">5.0</span>
-            <div className="text-left">
-              <div className="flex gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={20} className="text-gold fill-gold" />
-                ))}
-              </div>
-              <p className="text-white/60 text-sm mt-1">Based on 50+ Google Reviews</p>
+          <div className="inline-flex flex-col items-center gap-3 bg-white/5 backdrop-blur-sm rounded-2xl px-8 py-5">
+            <StarRating size={24} />
+            <div>
+              <span className="text-white text-2xl font-bold">5.0</span>
+              <span className="text-white/60 ml-2">Rating</span>
             </div>
+            <p className="text-white/50 text-sm">50+ Reviews on Google</p>
           </div>
         </div>
       </section>
 
       {/* Reviews Grid */}
       <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {reviews.map((r, idx) => (
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-children">
+            {reviews.map((review, index) => (
               <div
-                key={idx}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-gold/10 hover:shadow-md transition-shadow"
+                key={index}
+                className="bg-white rounded-xl shadow-sm border border-rose-gold-light/20 p-6 hover-lift animate-fade-in-up"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex gap-1">
-                    {[...Array(r.rating)].map((_, i) => (
-                      <Star key={i} size={16} className="text-gold fill-gold" />
-                    ))}
-                  </div>
-                  <span className="text-foreground/40 text-xs">{r.date}</span>
+                {/* Stars */}
+                <div className="mb-4">
+                  <StarRating />
                 </div>
-                <p className="text-foreground/70 leading-relaxed mb-6 italic text-sm">
-                  &ldquo;{r.text}&rdquo;
+
+                {/* Quote */}
+                <p className="text-foreground/80 italic leading-relaxed mb-5">
+                  &ldquo;{review.quote}&rdquo;
                 </p>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold text-charcoal text-sm">{r.name}</p>
-                    <p className="text-gold text-xs">{r.service}</p>
+
+                {/* Author Info */}
+                <div className="flex items-center justify-between pt-4 border-t border-rose-gold-light/20">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-rose-gold-pale flex items-center justify-center">
+                      <span className="text-rose-gold font-bold text-sm">
+                        {review.name.charAt(0)}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground text-sm">
+                        {review.name}
+                      </p>
+                      <p className="text-muted text-xs">{review.date}</p>
+                    </div>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center">
-                    <span className="text-gold font-bold text-sm">{r.name[0]}</span>
-                  </div>
+                  <span className="text-xs font-semibold tracking-wide uppercase text-rose-gold bg-rose-gold-pale px-3 py-1 rounded-full">
+                    {review.service}
+                  </span>
                 </div>
               </div>
             ))}
@@ -83,21 +184,36 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-cream">
+      {/* CTA Section */}
+      <section className="py-16 md:py-20 bg-cream">
         <div className="max-w-3xl mx-auto text-center px-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-charcoal mb-4">
-            Join Our Happy Clients
+          <h2 className="font-display text-2xl md:text-3xl lg:text-4xl text-foreground mb-4">
+            Love Your Experience?
           </h2>
-          <p className="text-foreground/60 mb-8">
-            Experience the artistry and care that keeps our clients coming back.
+          <p className="text-foreground/60 text-lg mb-8 max-w-xl mx-auto">
+            Your feedback means the world to us. Share your experience and help
+            others discover Ink &amp; Esthetics by Arti.
           </p>
-          <Link
-            href="/booking"
-            className="inline-block bg-gold hover:bg-gold-dark text-charcoal font-bold px-8 py-4 rounded-full text-lg transition-all hover:scale-105"
-          >
-            Book Your Appointment
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="https://g.page/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-rose inline-flex items-center gap-2 text-center"
+            >
+              Review on Google
+              <ExternalLink size={16} />
+            </a>
+            <a
+              href="https://www.yelp.com/biz/ink-and-esthetics-by-arti-elko-2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-rose-outline inline-flex items-center gap-2 text-center"
+            >
+              Review on Yelp
+              <ExternalLink size={16} />
+            </a>
+          </div>
         </div>
       </section>
     </>

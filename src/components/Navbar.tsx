@@ -1,98 +1,151 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 
-const links = [
+const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/reviews", label: "Reviews" },
-  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur-sm border-b border-gold/20">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md shadow-sm"
+          : "bg-white/80 backdrop-blur-sm"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex flex-col">
-            <span className="text-gold font-bold text-lg md:text-xl tracking-wide">
-              Ink & Aesthetics
+          <Link href="/" className="flex-shrink-0">
+            <span className="font-script text-2xl md:text-3xl text-rose-gold font-bold">
+              Ink & Esthetics
             </span>
-            <span className="text-gold-light/70 text-xs tracking-widest uppercase">
+            <span className="hidden sm:inline text-xs text-muted ml-2 tracking-wider uppercase">
               by Arti
             </span>
           </Link>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-8">
-            {links.map((l) => (
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-8">
+            {navLinks.map((link) => (
               <Link
-                key={l.href}
-                href={l.href}
-                className="text-white/80 hover:text-gold transition-colors text-sm tracking-wide uppercase"
+                key={link.href}
+                href={link.href}
+                className="text-foreground/80 hover:text-rose-gold transition-colors duration-300 text-sm tracking-wide hover-underline"
               >
-                {l.label}
+                {link.label}
               </Link>
             ))}
           </div>
 
-          {/* CTA + mobile toggle */}
-          <div className="flex items-center gap-3">
+          {/* Desktop Actions */}
+          <div className="hidden lg:flex items-center gap-4">
             <a
               href="tel:+17753971479"
-              className="hidden sm:flex items-center gap-2 text-gold hover:text-gold-light transition-colors"
+              className="flex items-center gap-1.5 text-sm text-muted hover:text-rose-gold transition-colors"
             >
-              <Phone size={16} />
-              <span className="text-sm">(775) 397-1479</span>
+              <Phone size={14} />
+              <span>(775) 397-1479</span>
             </a>
-            <Link
-              href="/booking"
-              className="hidden md:inline-block bg-gold hover:bg-gold-dark text-charcoal font-semibold px-5 py-2 rounded-full text-sm transition-colors"
-            >
+            <Link href="/booking" className="btn-rose text-sm">
               Book Now
             </Link>
+          </div>
+
+          {/* Mobile Actions */}
+          <div className="flex lg:hidden items-center gap-2">
+            <Link
+              href="/booking"
+              className="btn-rose text-xs px-3 py-1.5"
+            >
+              Book
+            </Link>
             <button
-              onClick={() => setOpen(!open)}
-              className="md:hidden text-white p-2"
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 text-foreground"
               aria-label="Toggle menu"
             >
-              {open ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden bg-charcoal border-t border-gold/20">
-          <div className="px-4 py-4 space-y-3">
-            {links.map((l) => (
+      {/* Mobile Slide-in Drawer */}
+      <div
+        className={`lg:hidden fixed inset-0 top-16 z-40 transition-all duration-300 ${
+          isOpen ? "visible" : "invisible pointer-events-none"
+        }`}
+      >
+        {/* Backdrop */}
+        <div
+          className={`absolute inset-0 bg-black/20 transition-opacity duration-300 ${
+            isOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setIsOpen(false)}
+        />
+
+        {/* Drawer */}
+        <div
+          className={`absolute right-0 top-0 h-full w-72 bg-white shadow-xl transform transition-transform duration-300 ease-out ${
+            isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex flex-col p-6 pt-8 gap-1">
+            {navLinks.map((link) => (
               <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="block text-white/80 hover:text-gold transition-colors text-sm tracking-wide uppercase py-2"
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="text-foreground/80 hover:text-rose-gold py-3.5 text-lg border-b border-gray-100 transition-colors"
               >
-                {l.label}
+                {link.label}
               </Link>
             ))}
-            <Link
-              href="/booking"
-              onClick={() => setOpen(false)}
-              className="block text-center bg-gold hover:bg-gold-dark text-charcoal font-semibold px-5 py-3 rounded-full text-sm transition-colors mt-4"
-            >
-              Book Now
-            </Link>
+
+            <div className="mt-8 flex flex-col gap-4">
+              <a
+                href="tel:+17753971479"
+                className="flex items-center gap-2 text-muted hover:text-rose-gold transition-colors"
+              >
+                <Phone size={16} />
+                <span>(775) 397-1479</span>
+              </a>
+              <Link
+                href="/booking"
+                onClick={() => setIsOpen(false)}
+                className="btn-rose text-center"
+              >
+                Book Appointment
+              </Link>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </nav>
   );
 }
