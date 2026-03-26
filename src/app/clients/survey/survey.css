@@ -1,0 +1,384 @@
+/* Survey standalone styles — scoped under .survey-body */
+
+.survey-body {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface-hover: #1a1a26;
+  --border: rgba(255, 255, 255, 0.06);
+  --gold: #d4a843;
+  --gold-dim: rgba(212, 168, 67, 0.15);
+  --gold-glow: rgba(212, 168, 67, 0.25);
+  --text: #f0ece4;
+  --text-muted: #8a8691;
+  --star-empty: #2a2a36;
+  --success: #2dd4a0;
+  --radius: 16px;
+
+  font-family: "Be Vietnam Pro", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem 3rem;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* Noise overlay */
+.survey-body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.survey-body .wrapper {
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.survey-body .header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: surveyFadeUp 0.6s ease both;
+}
+
+.survey-body .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid rgba(212, 168, 67, 0.2);
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
+}
+
+.survey-body .badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: surveyPulse 2s infinite;
+}
+
+.survey-body .header h1 {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.survey-body .header p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.survey-body .header p strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Survey sections */
+.survey-body .section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: surveyFadeUp 0.5s ease both;
+}
+
+.survey-body .section-label {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.survey-body .section-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-bottom: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Star rating */
+.survey-body .stars {
+  display: flex;
+  gap: 8px;
+}
+
+.survey-body .star-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.survey-body .star-btn:hover {
+  border-color: rgba(212, 168, 67, 0.3);
+  background: var(--surface-hover);
+}
+
+.survey-body .star-btn.selected {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+
+.survey-body .star-btn:active {
+  transform: scale(0.94);
+}
+
+.survey-body .star-btn .num {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.survey-body .star-btn.selected .num {
+  color: var(--gold);
+}
+
+.survey-body .star-label-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 0 2px;
+}
+
+.survey-body .star-label-row span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Comment box */
+.survey-body .comment-section {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: surveyFadeUp 0.5s ease both;
+  animation-delay: 0.6s;
+}
+
+.survey-body .comment-section label {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.survey-body .comment-section textarea {
+  width: 100%;
+  min-height: 100px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 300;
+  padding: 1rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.survey-body .comment-section textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.survey-body .comment-section textarea:focus {
+  border-color: rgba(212, 168, 67, 0.4);
+}
+
+/* Submit */
+.survey-body .submit-wrap {
+  margin-top: 1.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: surveyFadeUp 0.5s ease both;
+  animation-delay: 0.7s;
+}
+
+.survey-body .submit-btn {
+  width: 100%;
+  padding: 1rem;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: var(--gold);
+  color: #0a0a0f;
+  transition: all 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.survey-body .submit-btn:hover {
+  box-shadow: 0 4px 24px var(--gold-glow);
+  transform: translateY(-1px);
+}
+
+.survey-body .submit-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.survey-body .submit-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.survey-body .progress-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  font-weight: 300;
+}
+
+/* Thank you state */
+.survey-body .thank-you {
+  display: none;
+  text-align: center;
+  padding: 3rem 1rem;
+  animation: surveyScaleIn 0.5s ease both;
+}
+
+.survey-body .thank-you.visible {
+  display: block;
+}
+
+.survey-body .check-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(45, 212, 160, 0.1);
+  border: 2px solid var(--success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.survey-body .check-circle svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--success);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: surveyDrawCheck 0.6s ease 0.3s forwards;
+}
+
+.survey-body .thank-you h2 {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.survey-body .thank-you p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Footer branding */
+.survey-body .footer {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: surveyFadeUp 0.5s ease both;
+  animation-delay: 0.9s;
+}
+
+.survey-body .footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* Animations */
+@keyframes surveyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes surveyScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes surveyPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes surveyDrawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
