@@ -1,0 +1,131 @@
+# EverWelcomed x Sellbird config
+# Copy this file into your sellbird folder (next to sellbird.yaml).
+# It wins over sellbird.yaml and git never uploads it.
+# Replace every YOUR_... value before running.
+
+persona:
+  name: "YOUR_FIRST_NAME"
+  company: "EverWelcomed"
+  role: "Founder and Designer"
+  email: "YOUR_NAME@YOUR_SENDING_DOMAIN.com"   # separate domain, NOT your main Gmail
+  linkedin: ""
+  tone: "warm, friendly, creative, plain-spoken, small-studio owner talking to another small business owner"
+
+product:
+  name: "EverWelcomed Studio"
+  description: >
+    EverWelcomed is a small digital design studio. It makes ready-to-use designs
+    that other small businesses can sell, print or gift to their own customers:
+    holiday and seasonal shirt designs (PNG files for DTF, sublimation and screen
+    printing), editable Canva invitation suites (baby shower, wedding, first
+    birthday), printable party and holiday games, kids' interactive holiday
+    activity packs, and interactive digital keepsakes like a baby time capsule
+    that opens at 18 and a "museum of us" anniversary gift. Businesses can license
+    designs, get them branded with their own name, or resell them.
+  pricing: >
+    Print shops: holiday design pack (25 designs, commercial license) $49, or a
+    monthly drop of 15 new designs for $29/mo. Photographers: branded digital
+    time capsule or memory museum, $39 per client or $99/mo unlimited. Schools
+    and daycares: classroom activity license $19 per class, $49 per center.
+    Venues and planners: invitation suite branded with their name and address, $79
+    one-time.
+  key_benefits:
+    - "Print shops get new seasonal designs every month without hiring a designer"
+    - "Photographers get a high-value add-on or client gift that costs them minutes to deliver"
+    - "Venues and planners get invitations that already carry their name and address, so every guest sees their brand"
+    - "Preschools get holiday activities that work on a tablet and read aloud, no prep needed"
+    - "Every file is ready the same day, editable in Canva or print-ready at full resolution"
+  objection_responses:
+    "too expensive": "Totally fair. Most print shops make the pack back on the first 5 shirts. Want me to send 3 designs to test first so you can see what sells?"
+    "we have a designer": "Makes sense. A lot of shops use us for the seasonal rush so their designer can stay on custom orders. Would a holiday-only pack help in Q4?"
+    "not interested": "No problem at all. Out of curiosity, do you sell seasonal designs at all, or mostly custom orders?"
+    "is this AI art": "Every design is made and finished by hand in my studio, and you get a written commercial license with each file."
+    "send me more info": "Happy to. Which matters more right now, holiday designs for this season or an ongoing monthly drop? I'll send the right samples."
+    "can i see samples": "Yes. I can send 3 watermarked samples today. Which theme fits your customers best, holiday, fall, or funny food and drink?"
+  offer:
+    primary: "Monthly design drop or one-time licensed design pack, priced per segment (see pricing)"
+    entry: "3 sample designs (watermarked) or one branded sample invite, made for them at no charge"
+    goal: "get_reply"
+    booking_method: "ask_preference"
+    booking_url: ""
+    meeting_duration: "10 minutes"
+    meeting_owner: "YOUR_FIRST_NAME"
+
+icp:
+  industries:
+    - "custom t-shirt printing"
+    - "DTF transfer shop"
+    - "screen printing shop"
+    - "newborn photographer"
+    - "family photographer"
+    - "wedding venue"
+    - "event planner"
+    - "kids party venue"
+    - "preschool"
+    - "daycare center"
+  company_size: "1-25 employees"
+  titles:
+    - "Owner"
+    - "Founder"
+    - "Co-Owner"
+    - "Studio Owner"
+    - "Director"
+    - "Center Director"
+    - "Event Coordinator"
+    - "Venue Manager"
+  geography:
+    - "Phoenix, AZ"
+    - "Tempe, AZ"
+    - "Mesa, AZ"
+    - "Scottsdale, AZ"
+  geo_coordinates:
+    "Phoenix, AZ": "33.4484,-112.0740,40"
+    "Tempe, AZ": "33.4255,-111.9400,15"
+    "Mesa, AZ": "33.4152,-111.8315,20"
+    "Scottsdale, AZ": "33.4942,-111.9261,20"
+  keyword_variants:
+    "custom t-shirt printing": ["custom shirts", "tshirt printing"]
+    "newborn photographer": ["maternity photographer"]
+    "kids party venue": ["birthday party venue", "indoor playground"]
+  hiring_signals:
+    - "Graphic Designer"
+    - "Designer"
+    - "Social Media"
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"              # Google Workspace on your sending domain
+    max_daily_sends: 40
+    require_approval: true         # keep ON. You approve every email in the Outbox.
+    send_to_risky: false
+    max_bounce_rate: 0.05
+    link_domains: ["YOUR_SENDING_DOMAIN.com", "everwelcomed.etsy.com"]
+    warmup:
+      start_date: ""               # set to the day you turn on warmup, e.g. "2026-11-08"
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+    send_window:
+      start: "08:30"
+      end: "16:30"
+      weekdays_only: true
+      recipient_timezone: true
+  linkedin:
+    enabled: false
+
+usage:
+  max_daily_claude_percent: 60     # leaves room for your own Claude use
+  heartbeat_interval_minutes: 15
+  quiet_hours:
+    start: "21:00"
+    end: "07:00"
+    timezone: "America/Phoenix"
+
+compliance:
+  postal_address: "YOUR PO BOX OR VIRTUAL MAILBOX, City, AZ ZIP"   # required by US law. Do not use your home address.
+  opt_out_line: 'Not interested? Reply "no thanks" and I won''t email again.'
+  do_not_contact: []
+
+writer:
+  email_rules: "skills/email_rules.md"
